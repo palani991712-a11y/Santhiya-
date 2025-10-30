@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh Juice Shop</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fef9f3;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #ff9800;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 500px;
+      margin: 30px auto;
+      background: #fff3e0;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    label, select, input {
+      display: block;
+      width: 100%;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+    select, input {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      background-color: #ff9800;
+      color: white;
+      padding: 12px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #e68900;
+    }
+    #bill {
+      background-color: #fff8e1;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <header>🍹 Fresh Juice Shop</header>
+
+  <div class="container">
+    <label for="juice">Select Juice:</label>
+    <select id="juice">
+      <option value="Mango">Mango Juice - ₹50</option>
+      <option value="Orange">Orange Juice - ₹40</option>
+      <option value="Apple">Apple Juice - ₹60</option>
+      <option value="Pineapple">Pineapple Juice - ₹45</option>
+      <option value="Watermelon">Watermelon Juice - ₹35</option>
+    </select>
+
+    <label for="quantity">Enter Quantity:</label>
+    <input type="number" id="quantity" placeholder="Enter quantity" min="1">
+
+    <button onclick="generateBill()">Generate Bill</button>
+
+    <div id="bill"></div>
+  </div>
+
+  <script>
+    function generateBill() {
+      const juice = document.getElementById('juice').value;
+      const quantity = parseInt(document.getElementById('quantity').value);
+
+      if (!quantity || quantity < 1) {
+        alert("Please enter a valid quantity!");
+        return;
+      }
+
+      // Juice price list
+      const prices = {
+        "Mango": 50,
+        "Orange": 40,
+        "Apple": 60,
+        "Pineapple": 45,
+        "Watermelon": 35
+      };
+
+      const price = prices[juice];
+      const total = price * quantity;
+
+      const billDiv = document.getElementById('bill');
+      billDiv.innerHTML = `
+        <h3>🧾 Your Bill</h3>
+        <p><b>Juice:</b> ${juice}</p>
+        <p><b>Quantity:</b> ${quantity}</p>
+        <p><b>Price per Glass:</b> ₹${price}</p>
+        <hr>
+        <p><b>Total Amount:</b> ₹${total}</p>
+        <h4>Thank you! Visit again 🍊</h4>
+      `;
+    }
+  </script>
+
+</body>
+</html>
